@@ -1,0 +1,127 @@
+@font-face {
+  font-family: Unbounded;
+  font-style: normal;
+  font-weight: 200 900;
+  font-display: swap;
+  src: url(/fonts/unbounded.woff2) format("woff2");
+}
+
+:root {
+  --night: #15112e;
+  --glow: #2c2266;
+  --paper: #f6f5fb;
+  --ink: #1b1440;
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  display: grid;
+  background: var(--night) radial-gradient(120% 90% at 15% 0%, var(--glow) 0%, var(--night) 62%) fixed;
+  color: #f4f1ff;
+  font-family: Unbounded, "Arial Black", sans-serif;
+}
+
+main {
+  width: 100%;
+  max-width: 1100px;
+  margin-inline: auto;
+  display: grid;
+  align-content: center;
+  gap: clamp(36px, 8vh, 76px);
+  padding: 48px max(20px, env(safe-area-inset-right)) 56px max(20px, env(safe-area-inset-left));
+}
+
+h1 {
+  margin: 0;
+  max-width: 11ch;
+  font-weight: 500;
+  font-size: min(9vw, 5.5rem);
+  line-height: 1.04;
+  letter-spacing: -.035em;
+}
+
+.stickers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px;
+}
+
+.sticker {
+  flex: 1 1 260px;
+  min-height: clamp(120px, 24vh, 200px);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  align-items: end;
+  padding: 20px 24px;
+  border: 7px solid var(--paper);
+  border-radius: 26px;
+  color: var(--ink);
+  font-weight: 700;
+  font-size: clamp(1.15rem, 3.2vw, 1.9rem);
+  letter-spacing: -.03em;
+  text-decoration: none;
+  background: linear-gradient(115deg, #ff8fd0, #ffe08a, #8af3ff, #a99bff, #ff8fd0, #ffe08a);
+  background-size: 400% 400%;
+  animation: drift 9s linear infinite alternate;
+  transform: perspective(900px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)) rotate(var(--turn, 0deg));
+  transition: transform .25s ease-out;
+  box-shadow: 0 20px 44px -14px rgb(0 0 0 / 65%);
+}
+
+.sticker:nth-child(odd) {
+  --turn: -2deg;
+}
+
+.sticker:nth-child(even) {
+  --turn: 1.5deg;
+}
+
+.sticker::before,
+.sticker::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.sticker::before {
+  background: repeating-linear-gradient(115deg, rgb(255 255 255 / 60%) 0 2px, transparent 2px 9px);
+  mix-blend-mode: overlay;
+}
+
+.sticker::after {
+  background: radial-gradient(circle at var(--glare-x, 28%) var(--glare-y, 18%), rgb(255 255 255 / 90%), transparent 44%);
+  mix-blend-mode: soft-light;
+}
+
+.sticker:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 5px;
+}
+
+@keyframes drift {
+  from {
+    background-position: 0% 50%;
+  }
+
+  to {
+    background-position: 100% 50%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sticker {
+    animation: none;
+    transition: none;
+  }
+}
